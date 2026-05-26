@@ -1,0 +1,282 @@
+@baseUrl = https://localhost:5001/api
+@token = seu_token_aqui
+
+### ===== AUTENTICAÇÃO =====
+
+### Fazer Login - Obter Token JWT
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "login": "admin",
+  "senha": "admin123"
+}
+
+### Validar Token
+GET {{baseUrl}}/auth/validate
+Authorization: Bearer {{token}}
+
+### ===== USUÁRIOS =====
+
+### Criar Novo Usuário (Registro)
+POST {{baseUrl}}/usuarios
+Content-Type: application/json
+
+{
+  "login": "usuario1",
+  "senha": "senha123",
+  "nome": "João Silva",
+  "email": "joao@example.com"
+}
+
+### Listar Todos os Usuários
+GET {{baseUrl}}/usuarios
+Authorization: Bearer {{token}}
+
+### Obter Usuário por ID
+GET {{baseUrl}}/usuarios/1
+Authorization: Bearer {{token}}
+
+### Atualizar Usuário
+PUT {{baseUrl}}/usuarios/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nome": "João Silva Atualizado",
+  "email": "joao.novo@example.com",
+  "senha": "novaSenha123"
+}
+
+### Deletar Usuário
+DELETE {{baseUrl}}/usuarios/1
+Authorization: Bearer {{token}}
+
+### ===== VAGAS =====
+
+### Criar Nova Vaga
+POST {{baseUrl}}/vagas
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "numero": "A001",
+  "andar": 1,
+  "status": "Disponível",
+  "observacao": "Próximo à escada"
+}
+
+### Criar Vaga no Andar 2
+POST {{baseUrl}}/vagas
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "numero": "B001",
+  "andar": 2,
+  "status": "Disponível",
+  "observacao": "Perto do elevador"
+}
+
+### Listar Todas as Vagas
+GET {{baseUrl}}/vagas
+Authorization: Bearer {{token}}
+
+### Listar Vagas Disponíveis
+GET {{baseUrl}}/vagas?status=Disponível
+Authorization: Bearer {{token}}
+
+### Obter Vaga por ID
+GET {{baseUrl}}/vagas/1
+Authorization: Bearer {{token}}
+
+### Atualizar Vaga
+PUT {{baseUrl}}/vagas/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "status": "Manutenção",
+  "observacao": "Em manutenção - próxima semana"
+}
+
+### Deletar Vaga
+DELETE {{baseUrl}}/vagas/1
+Authorization: Bearer {{token}}
+
+### ===== VEÍCULOS =====
+
+### Criar Novo Veículo
+POST {{baseUrl}}/veiculos
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "placa": "ABC1234",
+  "marca": "Toyota",
+  "modelo": "Corolla",
+  "cor": "Prata",
+  "ano": 2023,
+  "proprietario": "João Silva",
+  "email": "joao@example.com",
+  "telefone": "11999999999"
+}
+
+### Criar Outro Veículo
+POST {{baseUrl}}/veiculos
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "placa": "XYZ9876",
+  "marca": "Honda",
+  "modelo": "Civic",
+  "cor": "Preto",
+  "ano": 2022,
+  "proprietario": "Maria Santos",
+  "email": "maria@example.com",
+  "telefone": "11988888888"
+}
+
+### Listar Todos os Veículos
+GET {{baseUrl}}/veiculos
+Authorization: Bearer {{token}}
+
+### Obter Veículo por ID
+GET {{baseUrl}}/veiculos/1
+Authorization: Bearer {{token}}
+
+### Obter Veículo pela Placa
+GET {{baseUrl}}/veiculos/placa/ABC1234
+Authorization: Bearer {{token}}
+
+### Atualizar Veículo
+PUT {{baseUrl}}/veiculos/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "cor": "Branco",
+  "telefone": "11977777777"
+}
+
+### Deletar Veículo
+DELETE {{baseUrl}}/veiculos/1
+Authorization: Bearer {{token}}
+
+### ===== MOVIMENTAÇÕES =====
+
+### Registrar Entrada (Criar Movimentação)
+POST {{baseUrl}}/movimentacoes
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "vagaId": 1,
+  "veiculoId": 1,
+  "valor": 0,
+  "observacoes": "Entrada sem taxa"
+}
+
+### Registrar Outra Entrada
+POST {{baseUrl}}/movimentacoes
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "vagaId": 2,
+  "veiculoId": 2,
+  "valor": 0,
+  "observacoes": "Cliente VIP"
+}
+
+### Listar Todas as Movimentações
+GET {{baseUrl}}/movimentacoes
+Authorization: Bearer {{token}}
+
+### Listar Movimentações Ativas (Sem Saída)
+GET {{baseUrl}}/movimentacoes/ativas
+Authorization: Bearer {{token}}
+
+### Listar Movimentações de um Veículo
+GET {{baseUrl}}/movimentacoes/veiculo/1
+Authorization: Bearer {{token}}
+
+### Obter Movimentação por ID
+GET {{baseUrl}}/movimentacoes/1
+Authorization: Bearer {{token}}
+
+### Registrar Saída - Finalizar Movimentação
+PUT {{baseUrl}}/movimentacoes/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "valor": 25.50,
+  "status": "Finalizado",
+  "observacoes": "Pagamento realizado em dinheiro"
+}
+
+### Cancelar Movimentação
+PUT {{baseUrl}}/movimentacoes/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "status": "Cancelado",
+  "observacoes": "Veículo retirado"
+}
+
+### Deletar Movimentação
+DELETE {{baseUrl}}/movimentacoes/1
+Authorization: Bearer {{token}}
+
+### ===== TESTES DE VALIDAÇÃO =====
+
+### ❌ Criar Vaga com Número Inválido (muito longo)
+POST {{baseUrl}}/vagas
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "numero": "VAGA_COM_NUMERO_MUITO_LONGO_PARA_VALIDACAO",
+  "andar": 1,
+  "status": "Disponível"
+}
+
+### ❌ Criar Veículo com Placa Inválida
+POST {{baseUrl}}/veiculos
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "placa": "AB",
+  "marca": "Toyota",
+  "modelo": "Corolla",
+  "cor": "Prata",
+  "ano": 2023,
+  "proprietario": "João",
+  "email": "joao@example.com"
+}
+
+### ❌ Criar Usuário com Email Inválido
+POST {{baseUrl}}/usuarios
+Content-Type: application/json
+
+{
+  "login": "usuario_teste",
+  "senha": "senha123",
+  "nome": "Teste",
+  "email": "email_invalido"
+}
+
+### ❌ Criar Movimentação com Vaga Inexistente
+POST {{baseUrl}}/movimentacoes
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "vagaId": 99999,
+  "veiculoId": 1,
+  "valor": 0
+}
