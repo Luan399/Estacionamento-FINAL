@@ -34,9 +34,9 @@ var connectionString = builder.Configuration.GetConnectionString("DefaultConnect
 
 // Registra o DbContext (classe que gerencia a comunicação com o banco)
 // UseMySql especifica que vamos usar MySQL como banco de dados
-// ServerVersion.AutoDetect detecta automaticamente a versão do MySQL
+// Especificamos a versão do MySQL manualmente para evitar tentativa de conexão durante inicialização
 builder.Services.AddDbContext<AppDbContext>(options =>{
-    options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString));
+    options.UseMySql(connectionString, new MariaDbServerVersion(new Version(10, 5, 0)));
 });
 
 // ============================================================================
@@ -166,7 +166,7 @@ if (app.Environment.IsDevelopment()){
     {
         c.SwaggerEndpoint("/swagger/v1/swagger.json", "API Estacionamento v1"); // URL da especificação
         c.RoutePrefix = "swagger";            // Swagger fica em /swagger
-        c.DefaultModelsExpandDepth(-1);       // Esconder schemas (modelos) por padrão
+        c.DefaultModelsExpandDepth(2);        // Mostrar schemas (modelos) com 2 níveis de profundidade
     });
 }
 

@@ -22,22 +22,21 @@ export interface LoginResponse {
 export interface UsuarioDTO {
   id: number;
   login: string;
-  email?: string;
   nome: string;
-  dataCriacao: string;
-  dataAtualizacao: string;
+  email?: string;
 }
 
 export interface UsuarioCreateDTO {
+  nome: string;
   login: string;
   senha: string;
   email?: string;
-  nome: string;
 }
 
 export interface UsuarioUpdateDTO {
-  email?: string;
   nome?: string;
+  email?: string;
+  senha?: string;
 }
 
 // ============================================================================

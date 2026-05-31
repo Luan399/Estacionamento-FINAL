@@ -1,10 +1,11 @@
 // ============================================================================
-// ARQUIVO: pages/UsuariosPage.tsx - Página de Usuários (Placeholder)
+// ARQUIVO: pages/UsuariosPage.tsx - Página de Usuários
 // ============================================================================
-// Página privada para gerenciamento de usuários
+// Página privada para gerenciamento de usuários com CRUD completo
 
 import { Header } from '../components/Common/Header';
 import { Sidebar } from '../components/Common/Sidebar';
+import { UsuariosList } from '../components/Usuarios/UsuariosList';
 import '../styles/common.css';
 
 export default function UsuariosPage() {
@@ -14,12 +15,7 @@ export default function UsuariosPage() {
       <div className="page-wrapper">
         <Header />
         <main className="page-content">
-          <section className="crud-container">
-            <h2>Gerenciar Usuários</h2>
-            <div className="alert alert-warning">
-              ⚠️ Funcionalidade de gerenciamento de usuários em desenvolvimento
-            </div>
-          </section>
+          <UsuariosList />
         </main>
       </div>
     </div>

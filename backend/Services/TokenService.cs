@@ -13,7 +13,8 @@ public class TokenService{
     }
 
     public string GenerateToken(string username){
-        var key = Encoding.UTF8.GetBytes(_config["Jwt:key"]);
+        var jwtKey = _config["Jwt:key"] ?? throw new InvalidOperationException("JWT key não configurada");
+        var key = Encoding.UTF8.GetBytes(jwtKey);
 
         var claims = new[]{
             new Claim(ClaimTypes.Name, username)

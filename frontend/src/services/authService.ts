@@ -17,7 +17,7 @@ class AuthService {
       console.log('✅ Login bem-sucedido:', response.data);
       return response.data;
     } catch (error: any) {
-      console.error('❌ Erro ao fazer login:', {
+      console.error(' Erro ao fazer login:', {
         status: error.response?.status,
         data: error.response?.data,
         message: error.message,
