@@ -1,8 +1,3 @@
-// ============================================================================
-// ARQUIVO: components/Vagas/VagaForm.tsx - Formulário de Vagas
-// ============================================================================
-// CRUD: Criar e Editar vagas com validações
-
 import { useState, useEffect } from 'react';
 import type { VagaCreateDTO } from '../../types';
 import vagasService from '../../services/vagasService';
@@ -30,7 +25,6 @@ export const VagaForm = ({ vagaId, onSuccess, onCancel }: VagaFormProps) => {
   const [loading, setLoading] = useState(false);
   const [loadingForm, setLoadingForm] = useState(false);
 
-  // Carregar vaga se for edição
   useEffect(() => {
     if (vagaId) {
       loadVaga();
@@ -54,12 +48,6 @@ export const VagaForm = ({ vagaId, onSuccess, onCancel }: VagaFormProps) => {
     }
   };
 
-  /**
-   * Validações:
-   * - Número: obrigatório, máx 10 caracteres
-   * - Andar: entre 1 e 10
-   * - Status: deve ser um dos valores válidos
-   */
   const validateForm = (): boolean => {
     const newErrors: FormErrors = {};
 

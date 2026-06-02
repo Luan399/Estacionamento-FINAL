@@ -1,15 +1,8 @@
-// ============================================================================
-// ARQUIVO: services/authService.ts - Serviço de Autenticação
-// ============================================================================
-// Centraliza chamadas relacionadas a login e autenticação
-
 import api from './api';
 import type { LoginRequest, LoginResponse } from '../types';
 
 class AuthService {
-  /**
-   * Realiza login e retorna token JWT
-   */
+
   async login(credentials: LoginRequest): Promise<LoginResponse> {
     try {
       console.log('🔐 Iniciando login:', credentials);
@@ -27,31 +20,19 @@ class AuthService {
     }
   }
 
-  /**
-   * Remove token do localStorage (logout)
-   */
   logout(): void {
     localStorage.removeItem('authToken');
     localStorage.removeItem('user');
   }
 
-  /**
-   * Verifica se usuário está autenticado
-   */
   isAuthenticated(): boolean {
     return !!localStorage.getItem('authToken');
   }
 
-  /**
-   * Obtém token armazenado
-   */
   getToken(): string | null {
     return localStorage.getItem('authToken');
   }
 
-  /**
-   * Obtém nome do usuário armazenado
-   */
   getUser(): string | null {
     return localStorage.getItem('user');
   }

@@ -1,11 +1,3 @@
-// ============================================================================
-// ARQUIVO: types/index.ts - Tipos e Interfaces Globais
-// ============================================================================
-// Define as estruturas de dados que vêm da API backend
-
-// ============================================================================
-// AUTENTICAÇÃO
-// ============================================================================
 export interface LoginRequest {
   login: string;
   senha: string;
@@ -16,9 +8,6 @@ export interface LoginResponse {
   message?: string;
 }
 
-// ============================================================================
-// USUÁRIO
-// ============================================================================
 export interface UsuarioDTO {
   id: number;
   login: string;
@@ -39,9 +28,6 @@ export interface UsuarioUpdateDTO {
   senha?: string;
 }
 
-// ============================================================================
-// VAGA
-// ============================================================================
 export interface VagaDTO {
   id: number;
   numero: string;
@@ -66,9 +52,6 @@ export interface VagaUpdateDTO {
   observacao?: string;
 }
 
-// ============================================================================
-// VEÍCULO
-// ============================================================================
 export interface VeiculoDTO {
   id: number;
   placa: string;
@@ -93,9 +76,6 @@ export interface VeiculoUpdateDTO {
   cor?: string;
 }
 
-// ============================================================================
-// MOVIMENTAÇÃO (Estacionamento/Saída)
-// ============================================================================
 export interface MovimentacaoDTO {
   id: number;
   vagaId: number;
@@ -123,9 +103,6 @@ export interface MovimentacaoUpdateDTO {
   observacoes?: string;
 }
 
-// ============================================================================
-// CONTEXTO DE AUTENTICAÇÃO
-// ============================================================================
 export interface AuthContextType {
   isAuthenticated: boolean;
   user: string | null;
@@ -134,9 +111,6 @@ export interface AuthContextType {
   logout: () => void;
 }
 
-// ============================================================================
-// RESPOSTAS DE ERRO
-// ============================================================================
 export interface ApiError {
   message: string;
   status?: number;

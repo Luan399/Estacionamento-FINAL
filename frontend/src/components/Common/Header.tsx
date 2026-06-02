@@ -1,8 +1,3 @@
-// ============================================================================
-// ARQUIVO: components/Common/Header.tsx - Cabeçalho da Aplicação
-// ============================================================================
-// Exibe nome do usuário e botão de logout
-
 import { useAuth } from '../../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
 

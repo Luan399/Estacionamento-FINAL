@@ -1,8 +1,3 @@
-// ============================================================================
-// ARQUIVO: components/Usuarios/UsuariosList.tsx - Lista de Usuários
-// ============================================================================
-// CRUD: Listar, editar e deletar usuários
-
 import { useState, useEffect } from 'react';
 import type { UsuarioDTO } from '../../types';
 import usuariosService from '../../services/usuariosService';

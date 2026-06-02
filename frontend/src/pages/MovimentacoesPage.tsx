@@ -1,8 +1,3 @@
-// ============================================================================
-// ARQUIVO: pages/MovimentacoesPage.tsx - Página de Movimentações
-// ============================================================================
-// Página privada com registro de entrada/saída de veículos
-
 import { Header } from '../components/Common/Header';
 import { Sidebar } from '../components/Common/Sidebar';
 import { MovimentacaosList } from '../components/Movimentacoes/MovimentacaosList';

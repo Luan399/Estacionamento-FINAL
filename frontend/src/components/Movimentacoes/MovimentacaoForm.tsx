@@ -1,8 +1,3 @@
-// ============================================================================
-// ARQUIVO: components/Movimentacoes/MovimentacaoForm.tsx - Registrar Entrada/Saída
-// ============================================================================
-// CRUD: Registrar movimentação de entrada ou saída de veículos
-
 import { useState, useEffect } from 'react';
 import type { MovimentacaoCreateDTO, VagaDTO, VeiculoDTO } from '../../types';
 import movimentacoesService from '../../services/movimentacoesService';

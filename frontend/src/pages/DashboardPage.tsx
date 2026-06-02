@@ -1,8 +1,3 @@
-// ============================================================================
-// ARQUIVO: pages/DashboardPage.tsx - Página Inicial do Dashboard
-// ============================================================================
-// Página privada com informações resumidas
-
 import { Header } from '../components/Common/Header';
 import { Sidebar } from '../components/Common/Sidebar';
 import '../styles/common.css';

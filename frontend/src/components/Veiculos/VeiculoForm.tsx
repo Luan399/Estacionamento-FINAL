@@ -1,8 +1,3 @@
-// ============================================================================
-// ARQUIVO: components/Veiculos/VeiculoForm.tsx - Formulário de Veículos
-// ============================================================================
-// CRUD: Criar e Editar veículos com validação de placa
-
 import { useState, useEffect } from 'react';
 import type { VeiculoCreateDTO } from '../../types';
 import veiculosService from '../../services/veiculosService';
@@ -58,13 +53,6 @@ export const VeiculoForm = ({
     }
   };
 
-  /**
-   * Validações:
-   * - Placa: formato brasileiro XXX-XXXX ou XXXX-XXX
-   * - Marca: obrigatória, máx 50 caracteres
-   * - Modelo: obrigatório, máx 50 caracteres
-   * - Cor: opcional
-   */
   const validateForm = (): boolean => {
     const newErrors: FormErrors = {};
     const placaRegex = /^[A-Z]{3}-\d{4}$|^[A-Z]{3}-\d{2}[A-Z]{2}$/;

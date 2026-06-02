@@ -1,8 +1,3 @@
-// ============================================================================
-// ARQUIVO: components/Usuarios/UsuarioForm.tsx - Formulário de Usuários
-// ============================================================================
-// CRUD: Criar e Editar usuários com validação
-
 import { useState, useEffect } from 'react';
 import type { UsuarioCreateDTO, UsuarioUpdateDTO } from '../../types';
 import usuariosService from '../../services/usuariosService';
@@ -59,13 +54,6 @@ export const UsuarioForm = ({
     }
   };
 
-  /**
-   * Validações:
-   * - Nome: obrigatório, entre 3 e 100 caracteres
-   * - Login: obrigatório, entre 3 e 50 caracteres
-   * - Senha: obrigatório ao criar (mínimo 6 caracteres), opcional ao editar
-   * - Email: opcional, deve ser um email válido
-   */
   const validateForm = (): boolean => {
     const newErrors: FormErrors = {};
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -83,14 +71,14 @@ export const UsuarioForm = ({
     }
 
     if (!usuarioId) {
-      // Validação de senha ao criar novo usuário
+
       if (!formData.senha.trim()) {
         newErrors.senha = 'Senha é obrigatória';
       } else if (formData.senha.length < 6) {
         newErrors.senha = 'Senha deve ter no mínimo 6 caracteres';
       }
     } else {
-      // Ao editar, senha é opcional
+
       if (
         formData.senha &&
         formData.senha.trim() &&
@@ -121,14 +109,14 @@ export const UsuarioForm = ({
     setLoading(true);
     try {
       if (usuarioId) {
-        // Ao editar, não enviamos login e senha na requisição PUT
+
         const updateData: UsuarioUpdateDTO = {
           nome: formData.nome,
           email: formData.email || undefined,
         };
         await usuariosService.update(usuarioId, updateData);
       } else {
-        // Ao criar, enviamos todos os dados
+
         await usuariosService.create(formData);
       }
       onSuccess();

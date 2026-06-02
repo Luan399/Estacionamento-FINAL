@@ -1,9 +1,3 @@
-// ============================================================================
-// ARQUIVO: components/Auth/LoginForm.tsx - Formulário de Login
-// ============================================================================
-// Componente com validações HTML5 + React
-// Validações: login obrigatório (min 3 chars), senha obrigatória (min 6 chars)
-
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
@@ -22,15 +16,9 @@ export const LoginForm = () => {
   const navigate = useNavigate();
   const { login } = useAuth();
 
-  /**
-   * Validações dos campos
-   * - Login: obrigatório, mínimo 3 caracteres
-   * - Senha: obrigatória, mínimo 6 caracteres
-   */
   const validateForm = (): boolean => {
     const newErrors: FormErrors = {};
 
-    // Validação do login
     if (!formData.login.trim()) {
       newErrors.login = 'Usuário é obrigatório';
     } else if (formData.login.length < 3) {
@@ -39,7 +27,6 @@ export const LoginForm = () => {
       newErrors.login = 'Usuário não pode ter mais de 50 caracteres';
     }
 
-    // Validação da senha
     if (!formData.senha) {
       newErrors.senha = 'Senha é obrigatória';
     } else if (formData.senha.length < 6) {
@@ -55,7 +42,6 @@ export const LoginForm = () => {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    // Validar antes de enviar
     if (!validateForm()) return;
 
     setLoading(true);

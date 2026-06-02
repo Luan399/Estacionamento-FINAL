@@ -1,8 +1,3 @@
-// ============================================================================
-// ARQUIVO: components/Common/Sidebar.tsx - Barra Lateral de Navegação
-// ============================================================================
-// Menu de navegação entre as diferentes áreas do sistema
-
 import { Link } from 'react-router-dom';
 
 export const Sidebar = () => {

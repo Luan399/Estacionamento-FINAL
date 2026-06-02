@@ -1,8 +1,3 @@
-// ============================================================================
-// ARQUIVO: components/Movimentacoes/CheckoutDialog.tsx - Marcar Saída
-// ============================================================================
-// Diálogo para registrar saída do veículo
-
 import { useState } from 'react';
 import type { MovimentacaoDTO } from '../../types';
 

@@ -1,8 +1,3 @@
-// ============================================================================
-// ARQUIVO: pages/VeiculosPage.tsx - Página de Gerenciamento de Veículos
-// ============================================================================
-// Página privada com CRUD completo de veículos
-
 import { Header } from '../components/Common/Header';
 import { Sidebar } from '../components/Common/Sidebar';
 import { VeiculosList } from '../components/Veiculos/VeiculosList';

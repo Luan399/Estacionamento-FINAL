@@ -1,8 +1,3 @@
-// ============================================================================
-// ARQUIVO: pages/UsuariosPage.tsx - Página de Usuários
-// ============================================================================
-// Página privada para gerenciamento de usuários com CRUD completo
-
 import { Header } from '../components/Common/Header';
 import { Sidebar } from '../components/Common/Sidebar';
 import { UsuariosList } from '../components/Usuarios/UsuariosList';

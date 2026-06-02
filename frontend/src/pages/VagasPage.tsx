@@ -1,8 +1,3 @@
-// ============================================================================
-// ARQUIVO: pages/VagasPage.tsx - Página de Gerenciamento de Vagas
-// ============================================================================
-// Página privada com CRUD completo de vagas
-
 import { Header } from '../components/Common/Header';
 import { Sidebar } from '../components/Common/Sidebar';
 import { VagasList } from '../components/Vagas/VagasList';

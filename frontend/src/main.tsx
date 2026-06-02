@@ -1,8 +1,3 @@
-// ============================================================================
-// ARQUIVO: main.tsx - Ponto de Entrada da Aplicação
-// ============================================================================
-// Renderiza a aplicação React no DOM
-
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App.tsx';
