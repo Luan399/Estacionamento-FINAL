@@ -21,10 +21,6 @@ public class MovimentacoesController : ControllerBase
         _logger = logger;
     }
 
-    /// <summary>
-    /// Obter todas as movimentações
-    /// </summary>
-    /// <returns>Lista de movimentações</returns>
     [HttpGet]
     [ProducesResponseType(StatusCodes.Status200OK)]
     public async Task<ActionResult<IEnumerable<MovimentacaoDTO>>> GetMovimentacoes()
@@ -35,7 +31,7 @@ public class MovimentacoesController : ControllerBase
                 .Include(m => m.Vaga)
                 .Include(m => m.Veiculo)
                 .ToListAsync();
-            
+
             var movimentacoesDTO = movimentacoes.Select(m => MapToDTO(m)).ToList();
             return Ok(movimentacoesDTO);
         }
@@ -46,11 +42,6 @@ public class MovimentacoesController : ControllerBase
         }
     }
 
-    /// <summary>
-    /// Obter movimentação por ID
-    /// </summary>
-    /// <param name="id">ID da movimentação</param>
-    /// <returns>Movimentação encontrada</returns>
     [HttpGet("{id}")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -75,10 +66,6 @@ public class MovimentacoesController : ControllerBase
         }
     }
 
-    /// <summary>
-    /// Obter movimentações ativas (sem saída)
-    /// </summary>
-    /// <returns>Lista de movimentações ativas</returns>
     [HttpGet("ativas")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     public async Task<ActionResult<IEnumerable<MovimentacaoDTO>>> GetMovimentacoesAtivas()
@@ -90,7 +77,7 @@ public class MovimentacoesController : ControllerBase
                 .Include(m => m.Veiculo)
                 .Where(m => m.DataSaida == null && m.Status == "Ativo")
                 .ToListAsync();
-            
+
             var movimentacoesDTO = movimentacoes.Select(m => MapToDTO(m)).ToList();
             return Ok(movimentacoesDTO);
         }
@@ -101,11 +88,6 @@ public class MovimentacoesController : ControllerBase
         }
     }
 
-    /// <summary>
-    /// Obter movimentações por veículo
-    /// </summary>
-    /// <param name="veiculoId">ID do veículo</param>
-    /// <returns>Lista de movimentações do veículo</returns>
     [HttpGet("veiculo/{veiculoId}")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     public async Task<ActionResult<IEnumerable<MovimentacaoDTO>>> GetMovimentacoesByVeiculo(int veiculoId)
@@ -117,7 +99,7 @@ public class MovimentacoesController : ControllerBase
                 .Include(m => m.Veiculo)
                 .Where(m => m.VeiculoId == veiculoId)
                 .ToListAsync();
-            
+
             var movimentacoesDTO = movimentacoes.Select(m => MapToDTO(m)).ToList();
             return Ok(movimentacoesDTO);
         }
@@ -128,11 +110,6 @@ public class MovimentacoesController : ControllerBase
         }
     }
 
-    /// <summary>
-    /// Criar nova movimentação (entrada de veículo)
-    /// </summary>
-    /// <param name="dto">Dados da movimentação</param>
-    /// <returns>Movimentação criada</returns>
     [HttpPost]
     [ProducesResponseType(StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -140,17 +117,15 @@ public class MovimentacoesController : ControllerBase
     {
         try
         {
-            // Validar vaga
+
             var vaga = await _context.Vagas.FindAsync(dto.VagaId);
             if (vaga == null)
                 return BadRequest(new { message = "Vaga não encontrada" });
 
-            // Validar veículo
             var veiculo = await _context.Veiculos.FindAsync(dto.VeiculoId);
             if (veiculo == null)
                 return BadRequest(new { message = "Veículo não encontrado" });
 
-            // Verificar se vaga está disponível
             if (vaga.Status != "Disponível")
                 return BadRequest(new { message = "Vaga não está disponível" });
 
@@ -166,7 +141,6 @@ public class MovimentacoesController : ControllerBase
                 DataAtualizacao = DateTime.UtcNow
             };
 
-            // Atualizar status da vaga
             vaga.Status = "Ocupada";
             vaga.DataAtualizacao = DateTime.UtcNow;
 
@@ -183,12 +157,6 @@ public class MovimentacoesController : ControllerBase
         }
     }
 
-    /// <summary>
-    /// Atualizar movimentação (registrar saída)
-    /// </summary>
-    /// <param name="id">ID da movimentação</param>
-    /// <param name="dto">Dados atualizados</param>
-    /// <returns>Movimentação atualizada</returns>
     [HttpPut("{id}")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -206,19 +174,17 @@ public class MovimentacoesController : ControllerBase
 
             if (dto.Valor.HasValue)
                 movimentacao.Valor = dto.Valor.Value;
-            
+
             if (!string.IsNullOrEmpty(dto.Status))
                 movimentacao.Status = dto.Status;
-            
+
             if (dto.Observacoes != null)
                 movimentacao.Observacoes = dto.Observacoes;
 
-            // Se o status está sendo alterado para Finalizado, registrar saída
             if (dto.Status == "Finalizado" && movimentacao.DataSaida == null)
             {
                 movimentacao.DataSaida = DateTime.UtcNow;
-                
-                // Liberar a vaga
+
                 if (movimentacao.Vaga != null)
                 {
                     movimentacao.Vaga.Status = "Disponível";
@@ -245,11 +211,6 @@ public class MovimentacoesController : ControllerBase
         }
     }
 
-    /// <summary>
-    /// Deletar movimentação
-    /// </summary>
-    /// <param name="id">ID da movimentação</param>
-    /// <returns>Status da operação</returns>
     [HttpDelete("{id}")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -264,7 +225,6 @@ public class MovimentacoesController : ControllerBase
             if (movimentacao == null)
                 return NotFound(new { message = "Movimentação não encontrada" });
 
-            // Se a movimentação está ativa, liberar a vaga
             if (movimentacao.DataSaida == null && movimentacao.Vaga != null)
             {
                 movimentacao.Vaga.Status = "Disponível";

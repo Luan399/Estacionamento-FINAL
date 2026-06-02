@@ -21,10 +21,6 @@ public class VagasController : ControllerBase
         _logger = logger;
     }
 
-    /// <summary>
-    /// Obter todas as vagas
-    /// </summary>
-    /// <returns>Lista de vagas</returns>
     [HttpGet]
     [ProducesResponseType(StatusCodes.Status200OK)]
     public async Task<ActionResult<IEnumerable<VagaDTO>>> GetVagas()
@@ -42,11 +38,6 @@ public class VagasController : ControllerBase
         }
     }
 
-    /// <summary>
-    /// Obter vaga por ID
-    /// </summary>
-    /// <param name="id">ID da vaga</param>
-    /// <returns>Vaga encontrada</returns>
     [HttpGet("{id}")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -68,11 +59,6 @@ public class VagasController : ControllerBase
         }
     }
 
-    /// <summary>
-    /// Criar nova vaga
-    /// </summary>
-    /// <param name="dto">Dados da vaga</param>
-    /// <returns>Vaga criada</returns>
     [HttpPost]
     [ProducesResponseType(StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -102,12 +88,6 @@ public class VagasController : ControllerBase
         }
     }
 
-    /// <summary>
-    /// Atualizar vaga
-    /// </summary>
-    /// <param name="id">ID da vaga</param>
-    /// <param name="dto">Dados atualizados</param>
-    /// <returns>Vaga atualizada</returns>
     [HttpPut("{id}")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -123,13 +103,13 @@ public class VagasController : ControllerBase
 
             if (!string.IsNullOrEmpty(dto.Numero))
                 vaga.Numero = dto.Numero;
-            
+
             if (dto.Andar.HasValue)
                 vaga.Andar = dto.Andar.Value;
-            
+
             if (!string.IsNullOrEmpty(dto.Status))
                 vaga.Status = dto.Status;
-            
+
             if (dto.Observacao != null)
                 vaga.Observacao = dto.Observacao;
 
@@ -147,11 +127,6 @@ public class VagasController : ControllerBase
         }
     }
 
-    /// <summary>
-    /// Deletar vaga
-    /// </summary>
-    /// <param name="id">ID da vaga</param>
-    /// <returns>Status da operação</returns>
     [HttpDelete("{id}")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]

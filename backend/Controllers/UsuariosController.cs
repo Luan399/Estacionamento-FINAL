@@ -22,10 +22,6 @@ public class UsuariosController : ControllerBase
         _logger = logger;
     }
 
-    /// <summary>
-    /// Obter todos os usuários
-    /// </summary>
-    /// <returns>Lista de usuários</returns>
     [HttpGet]
     [ProducesResponseType(StatusCodes.Status200OK)]
     public async Task<ActionResult<IEnumerable<UsuarioDto>>> GetUsuarios()
@@ -43,11 +39,6 @@ public class UsuariosController : ControllerBase
         }
     }
 
-    /// <summary>
-    /// Obter usuário por ID
-    /// </summary>
-    /// <param name="id">ID do usuário</param>
-    /// <returns>Usuário encontrado</returns>
     [HttpGet("{id}")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -69,11 +60,6 @@ public class UsuariosController : ControllerBase
         }
     }
 
-    /// <summary>
-    /// Criar novo usuário
-    /// </summary>
-    /// <param name="dto">Dados do usuário</param>
-    /// <returns>Usuário criado</returns>
     [HttpPost]
     [AllowAnonymous]
     [ProducesResponseType(StatusCodes.Status201Created)]
@@ -85,7 +71,6 @@ public class UsuariosController : ControllerBase
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
 
-            // Verificar se o login já existe
             var usuarioExistente = await _context.Usuarios
                 .FirstOrDefaultAsync(u => u.Login == dto.Login);
 
@@ -114,12 +99,6 @@ public class UsuariosController : ControllerBase
         }
     }
 
-    /// <summary>
-    /// Atualizar usuário
-    /// </summary>
-    /// <param name="id">ID do usuário</param>
-    /// <param name="dto">Dados atualizados</param>
-    /// <returns>Usuário atualizado</returns>
     [HttpPut("{id}")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -156,11 +135,6 @@ public class UsuariosController : ControllerBase
         }
     }
 
-    /// <summary>
-    /// Deletar usuário
-    /// </summary>
-    /// <param name="id">ID do usuário</param>
-    /// <returns>Status da operação</returns>
     [HttpDelete("{id}")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]

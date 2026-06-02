@@ -41,6 +41,5 @@ public class Veiculo
     public DateTime DataCriacao { get; set; } = DateTime.UtcNow;
     public DateTime DataAtualizacao { get; set; } = DateTime.UtcNow;
 
-    // Relacionamento
     public ICollection<Movimentacao>? Movimentacoes { get; set; }
 }

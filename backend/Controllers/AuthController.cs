@@ -22,11 +22,6 @@ public class AuthController : ControllerBase
         _logger = logger;
     }
 
-    /// <summary>
-    /// Realizar login e obter token JWT
-    /// </summary>
-    /// <param name="dto">Credenciais de login</param>
-    /// <returns>Token JWT se autenticado</returns>
     [HttpPost("login")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
@@ -65,10 +60,6 @@ public class AuthController : ControllerBase
         }
     }
 
-    /// <summary>
-    /// Validar se o token JWT é válido
-    /// </summary>
-    /// <returns>Status da validação</returns>
     [HttpGet("validate")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]

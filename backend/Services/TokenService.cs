@@ -25,7 +25,7 @@ public class TokenService{
             expires: DateTime.UtcNow.AddHours(2),
             signingCredentials: new SigningCredentials(new SymmetricSecurityKey(key), SecurityAlgorithms.HmacSha256)
         );
-        
-        return new JwtSecurityTokenHandler().WriteToken(token);    
+
+        return new JwtSecurityTokenHandler().WriteToken(token);
     }
 }
