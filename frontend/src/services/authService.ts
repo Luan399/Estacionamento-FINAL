@@ -2,7 +2,7 @@ import api from './api';
 import type { LoginRequest, LoginResponse } from '../types';
 
 class AuthService {
-
+  
   async login(credentials: LoginRequest): Promise<LoginResponse> {
     try {
       console.log('🔐 Iniciando login:', credentials);
@@ -29,10 +29,12 @@ class AuthService {
     return !!localStorage.getItem('authToken');
   }
 
+  
   getToken(): string | null {
     return localStorage.getItem('authToken');
   }
 
+  
   getUser(): string | null {
     return localStorage.getItem('user');
   }

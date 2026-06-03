@@ -19,6 +19,7 @@ export const LoginForm = () => {
   const validateForm = (): boolean => {
     const newErrors: FormErrors = {};
 
+    
     if (!formData.login.trim()) {
       newErrors.login = 'Usuário é obrigatório';
     } else if (formData.login.length < 3) {
@@ -27,6 +28,7 @@ export const LoginForm = () => {
       newErrors.login = 'Usuário não pode ter mais de 50 caracteres';
     }
 
+    
     if (!formData.senha) {
       newErrors.senha = 'Senha é obrigatória';
     } else if (formData.senha.length < 6) {
@@ -42,6 +44,7 @@ export const LoginForm = () => {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
+    
     if (!validateForm()) return;
 
     setLoading(true);

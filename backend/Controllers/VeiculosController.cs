@@ -21,6 +21,7 @@ public class VeiculosController : ControllerBase
         _logger = logger;
     }
 
+    
     [HttpGet]
     [ProducesResponseType(StatusCodes.Status200OK)]
     public async Task<ActionResult<IEnumerable<VeiculoDTO>>> GetVeiculos()
@@ -38,6 +39,7 @@ public class VeiculosController : ControllerBase
         }
     }
 
+    
     [HttpGet("{id}")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -80,6 +82,7 @@ public class VeiculosController : ControllerBase
         }
     }
 
+    
     [HttpPost]
     [ProducesResponseType(StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -87,7 +90,7 @@ public class VeiculosController : ControllerBase
     {
         try
         {
-
+            
             var veiculoExistente = await _context.Veiculos.FirstOrDefaultAsync(v => v.Placa == dto.Placa);
             if (veiculoExistente != null)
                 return BadRequest(new { message = "Um veículo com esta placa já existe" });
@@ -97,9 +100,9 @@ public class VeiculosController : ControllerBase
                 Placa = dto.Placa,
                 Marca = dto.Marca,
                 Modelo = dto.Modelo,
-                Cor = dto.Cor,
-                Ano = dto.Ano,
-                Proprietario = dto.Proprietario,
+                Cor = dto.Cor ?? string.Empty,
+                Ano = dto.Ano ?? 0,
+                Proprietario = dto.Proprietario ?? string.Empty,
                 Email = dto.Email,
                 Telefone = dto.Telefone,
                 DataCriacao = DateTime.UtcNow,
@@ -118,6 +121,7 @@ public class VeiculosController : ControllerBase
         }
     }
 
+    
     [HttpPut("{id}")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -131,6 +135,7 @@ public class VeiculosController : ControllerBase
             if (veiculo == null)
                 return NotFound(new { message = "Veículo não encontrado" });
 
+            // Verificar se a nova placa já existe
             if (!string.IsNullOrEmpty(dto.Placa) && dto.Placa != veiculo.Placa)
             {
                 var veiculoExistente = await _context.Veiculos.FirstOrDefaultAsync(v => v.Placa == dto.Placa);
@@ -140,25 +145,25 @@ public class VeiculosController : ControllerBase
 
             if (!string.IsNullOrEmpty(dto.Placa))
                 veiculo.Placa = dto.Placa;
-
+            
             if (!string.IsNullOrEmpty(dto.Marca))
                 veiculo.Marca = dto.Marca;
-
+            
             if (!string.IsNullOrEmpty(dto.Modelo))
                 veiculo.Modelo = dto.Modelo;
-
+            
             if (!string.IsNullOrEmpty(dto.Cor))
                 veiculo.Cor = dto.Cor;
-
+            
             if (dto.Ano.HasValue)
                 veiculo.Ano = dto.Ano.Value;
-
+            
             if (!string.IsNullOrEmpty(dto.Proprietario))
                 veiculo.Proprietario = dto.Proprietario;
-
+            
             if (dto.Email != null)
                 veiculo.Email = dto.Email;
-
+            
             if (dto.Telefone != null)
                 veiculo.Telefone = dto.Telefone;
 
@@ -176,6 +181,7 @@ public class VeiculosController : ControllerBase
         }
     }
 
+    
     [HttpDelete("{id}")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]

@@ -4,7 +4,7 @@ namespace Estacionamento.DTOs.Veiculo;
 
 public class VeiculoUpdateDTO
 {
-    [StringLength(8, MinimumLength = 7, ErrorMessage = "A placa deve ter entre 7 e 8 caracteres")]
+    [RegularExpression(@"^[A-Z]{3}-\d{4}$|^[A-Z]{3}-\d[A-Z]\d{2}$", ErrorMessage = "A placa deve estar no formato ABC-1234 (antiga) ou ABC-1D23 (Mercosul)")]
     public string? Placa { get; set; }
 
     [StringLength(50, ErrorMessage = "A marca deve ter no máximo 50 caracteres")]

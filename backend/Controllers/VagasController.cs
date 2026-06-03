@@ -21,6 +21,7 @@ public class VagasController : ControllerBase
         _logger = logger;
     }
 
+    
     [HttpGet]
     [ProducesResponseType(StatusCodes.Status200OK)]
     public async Task<ActionResult<IEnumerable<VagaDTO>>> GetVagas()
@@ -38,6 +39,7 @@ public class VagasController : ControllerBase
         }
     }
 
+    
     [HttpGet("{id}")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -59,6 +61,7 @@ public class VagasController : ControllerBase
         }
     }
 
+    
     [HttpPost]
     [ProducesResponseType(StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -88,6 +91,7 @@ public class VagasController : ControllerBase
         }
     }
 
+    
     [HttpPut("{id}")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -103,13 +107,13 @@ public class VagasController : ControllerBase
 
             if (!string.IsNullOrEmpty(dto.Numero))
                 vaga.Numero = dto.Numero;
-
+            
             if (dto.Andar.HasValue)
                 vaga.Andar = dto.Andar.Value;
-
+            
             if (!string.IsNullOrEmpty(dto.Status))
                 vaga.Status = dto.Status;
-
+            
             if (dto.Observacao != null)
                 vaga.Observacao = dto.Observacao;
 
@@ -127,6 +131,7 @@ public class VagasController : ControllerBase
         }
     }
 
+    
     [HttpDelete("{id}")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]

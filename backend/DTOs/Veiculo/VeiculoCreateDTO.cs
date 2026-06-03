@@ -5,7 +5,7 @@ namespace Estacionamento.DTOs.Veiculo;
 public class VeiculoCreateDTO
 {
     [Required(ErrorMessage = "A placa é obrigatória")]
-    [StringLength(8, MinimumLength = 7, ErrorMessage = "A placa deve ter entre 7 e 8 caracteres")]
+    [RegularExpression(@"^[A-Z]{3}-\d{4}$|^[A-Z]{3}-\d[A-Z]\d{2}$", ErrorMessage = "A placa deve estar no formato ABC-1234 (antiga) ou ABC-1D23 (Mercosul)")]
     public string Placa { get; set; } = string.Empty;
 
     [Required(ErrorMessage = "A marca é obrigatória")]
@@ -16,17 +16,14 @@ public class VeiculoCreateDTO
     [StringLength(50, ErrorMessage = "O modelo deve ter no máximo 50 caracteres")]
     public string Modelo { get; set; } = string.Empty;
 
-    [Required(ErrorMessage = "A cor é obrigatória")]
     [StringLength(30, ErrorMessage = "A cor deve ter no máximo 30 caracteres")]
-    public string Cor { get; set; } = string.Empty;
+    public string? Cor { get; set; }
 
-    [Required(ErrorMessage = "O ano é obrigatório")]
     [Range(1900, 2100, ErrorMessage = "O ano deve ser um valor válido")]
-    public int Ano { get; set; }
+    public int? Ano { get; set; }
 
-    [Required(ErrorMessage = "O proprietário é obrigatório")]
     [StringLength(100, ErrorMessage = "O proprietário deve ter no máximo 100 caracteres")]
-    public string Proprietario { get; set; } = string.Empty;
+    public string? Proprietario { get; set; }
 
     [EmailAddress(ErrorMessage = "O email deve ser válido")]
     [StringLength(100, ErrorMessage = "O email deve ter no máximo 100 caracteres")]

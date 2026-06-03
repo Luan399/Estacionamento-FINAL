@@ -22,6 +22,7 @@ public class UsuariosController : ControllerBase
         _logger = logger;
     }
 
+    
     [HttpGet]
     [ProducesResponseType(StatusCodes.Status200OK)]
     public async Task<ActionResult<IEnumerable<UsuarioDto>>> GetUsuarios()
@@ -39,6 +40,7 @@ public class UsuariosController : ControllerBase
         }
     }
 
+    
     [HttpGet("{id}")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -60,6 +62,7 @@ public class UsuariosController : ControllerBase
         }
     }
 
+    
     [HttpPost]
     [AllowAnonymous]
     [ProducesResponseType(StatusCodes.Status201Created)]
@@ -71,6 +74,7 @@ public class UsuariosController : ControllerBase
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
 
+            
             var usuarioExistente = await _context.Usuarios
                 .FirstOrDefaultAsync(u => u.Login == dto.Login);
 
@@ -99,6 +103,7 @@ public class UsuariosController : ControllerBase
         }
     }
 
+    
     [HttpPut("{id}")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -135,6 +140,7 @@ public class UsuariosController : ControllerBase
         }
     }
 
+    
     [HttpDelete("{id}")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -165,7 +171,8 @@ public class UsuariosController : ControllerBase
         {
             Id = usuario.Id,
             Login = usuario.Login,
-            Nome = usuario.Nome
+            Nome = usuario.Nome,
+            Email = usuario.Email
         };
     }
 }

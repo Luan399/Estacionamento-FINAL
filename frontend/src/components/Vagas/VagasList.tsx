@@ -117,11 +117,15 @@ export const VagasList = () => {
                       <td>{vaga.andar}</td>
                       <td>
                         <span
-                          className={`status-badge status-${vaga.status}`}
+                          className={`status-badge ${
+                            vaga.status === 'Disponível' ? 'status-disponivel'
+                            : vaga.status === 'Ocupada' ? 'status-ocupada'
+                            : 'status-manutencao'
+                          }`}
                         >
-                          {vaga.status === 'disponivel'
+                          {vaga.status === 'Disponível'
                             ? '✓ Disponível'
-                            : vaga.status === 'ocupada'
+                            : vaga.status === 'Ocupada'
                               ? '✗ Ocupada'
                               : '⚙️ Manutenção'}
                         </span>

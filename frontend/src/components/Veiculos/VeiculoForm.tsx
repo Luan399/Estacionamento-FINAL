@@ -53,15 +53,17 @@ export const VeiculoForm = ({
     }
   };
 
+  
   const validateForm = (): boolean => {
     const newErrors: FormErrors = {};
-    const placaRegex = /^[A-Z]{3}-\d{4}$|^[A-Z]{3}-\d{2}[A-Z]{2}$/;
+    
+    const placaRegex = /^[A-Z]{3}-\d{4}$|^[A-Z]{3}-\d[A-Z]\d{2}$/;
 
     if (!formData.placa.trim()) {
       newErrors.placa = 'Placa é obrigatória';
     } else if (!placaRegex.test(formData.placa.toUpperCase())) {
       newErrors.placa =
-        'Placa deve estar no formato: ABC-1234 ou ABC-12CD';
+        'Placa deve estar no formato: ABC-1234 (antiga) ou ABC-1D23 (Mercosul)';
     }
 
     if (!formData.marca.trim()) {

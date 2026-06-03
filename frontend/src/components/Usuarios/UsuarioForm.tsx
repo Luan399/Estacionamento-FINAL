@@ -71,14 +71,14 @@ export const UsuarioForm = ({
     }
 
     if (!usuarioId) {
-
+      
       if (!formData.senha.trim()) {
         newErrors.senha = 'Senha é obrigatória';
       } else if (formData.senha.length < 6) {
         newErrors.senha = 'Senha deve ter no mínimo 6 caracteres';
       }
     } else {
-
+      
       if (
         formData.senha &&
         formData.senha.trim() &&
@@ -109,14 +109,14 @@ export const UsuarioForm = ({
     setLoading(true);
     try {
       if (usuarioId) {
-
+        
         const updateData: UsuarioUpdateDTO = {
           nome: formData.nome,
           email: formData.email || undefined,
         };
         await usuariosService.update(usuarioId, updateData);
       } else {
-
+       
         await usuariosService.create(formData);
       }
       onSuccess();

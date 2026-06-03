@@ -1,9 +1,11 @@
 import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import type { VeiculoDTO } from '../../types';
 import veiculosService from '../../services/veiculosService';
 import { VeiculoForm } from './VeiculoForm';
 
 export const VeiculosList = () => {
+  const navigate = useNavigate();
   const [veiculos, setVeiculos] = useState<VeiculoDTO[]>([]);
   const [loading, setLoading] = useState(true);
   const [showForm, setShowForm] = useState(false);
@@ -44,9 +46,7 @@ export const VeiculosList = () => {
   };
 
   const handleFormSuccess = () => {
-    setShowForm(false);
-    setEditingId(undefined);
-    loadVeiculos();
+    navigate('/dashboard');
   };
 
   const filteredVeiculos = veiculos.filter((veiculo) =>

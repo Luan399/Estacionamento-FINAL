@@ -1,8 +1,4 @@
-/* ============================================================================
-   ARQUIVO: styles/crud.css - Estilos para Componentes CRUD
-   ============================================================================ */
 
-/* ========== CONTAINERS ========== */
 .crud-container {
   background-color: white;
   padding: 2rem;
@@ -106,8 +102,8 @@ legend {
 }
 
 .status-manutencao {
-  background-color: #fef3c7;
-  color: #92400e;
+  background-color: #dbeafe;
+  color: #1d4ed8;
 }
 
 /* ========== DASHBOARD ========== */

@@ -28,7 +28,7 @@ public class Movimentacao
     public decimal Valor { get; set; } = 0;
 
     [StringLength(20, ErrorMessage = "O status deve ter no máximo 20 caracteres")]
-    public string Status { get; set; } = "Ativo";
+    public string Status { get; set; } = "Ativo"; // Ativo, Finalizado, Cancelado
 
     [StringLength(255, ErrorMessage = "As observações devem ter no máximo 255 caracteres")]
     public string? Observacoes { get; set; }

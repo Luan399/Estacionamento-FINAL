@@ -1,3 +1,4 @@
+
 export interface LoginRequest {
   login: string;
   senha: string;
@@ -7,6 +8,7 @@ export interface LoginResponse {
   token: string;
   message?: string;
 }
+
 
 export interface UsuarioDTO {
   id: number;
@@ -28,11 +30,12 @@ export interface UsuarioUpdateDTO {
   senha?: string;
 }
 
+
 export interface VagaDTO {
   id: number;
   numero: string;
   andar: number;
-  status: 'disponivel' | 'ocupada' | 'manutencao';
+  status: 'Disponível' | 'Ocupada' | 'Manutenção';
   observacao?: string;
   dataCriacao: string;
   dataAtualizacao: string;
@@ -41,16 +44,17 @@ export interface VagaDTO {
 export interface VagaCreateDTO {
   numero: string;
   andar: number;
-  status: 'disponivel' | 'ocupada' | 'manutencao';
+  status: 'Disponível' | 'Ocupada' | 'Manutenção';
   observacao?: string;
 }
 
 export interface VagaUpdateDTO {
   numero?: string;
   andar?: number;
-  status?: 'disponivel' | 'ocupada' | 'manutencao';
+  status?: 'Disponível' | 'Ocupada' | 'Manutenção';
   observacao?: string;
 }
+
 
 export interface VeiculoDTO {
   id: number;
@@ -76,10 +80,13 @@ export interface VeiculoUpdateDTO {
   cor?: string;
 }
 
+
 export interface MovimentacaoDTO {
   id: number;
   vagaId: number;
   veiculoId: number;
+  veiculoPlaca?: string;
+  veiculoModelo?: string;
   dataEntrada: string;
   dataSaida?: string;
   valor: number;
@@ -103,6 +110,7 @@ export interface MovimentacaoUpdateDTO {
   observacoes?: string;
 }
 
+
 export interface AuthContextType {
   isAuthenticated: boolean;
   user: string | null;
@@ -110,6 +118,7 @@ export interface AuthContextType {
   login: (token: string, user: string) => void;
   logout: () => void;
 }
+
 
 export interface ApiError {
   message: string;

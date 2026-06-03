@@ -16,7 +16,7 @@ public class Vaga
 
     [Required(ErrorMessage = "O status é obrigatório")]
     [StringLength(20, ErrorMessage = "O status deve ter no máximo 20 caracteres")]
-    public string Status { get; set; } = "Disponível";
+    public string Status { get; set; } = "Disponível"; // Disponível, Ocupada, Manutenção
 
     [StringLength(255, ErrorMessage = "A observação deve ter no máximo 255 caracteres")]
     public string? Observacao { get; set; }
@@ -24,5 +24,6 @@ public class Vaga
     public DateTime DataCriacao { get; set; } = DateTime.UtcNow;
     public DateTime DataAtualizacao { get; set; } = DateTime.UtcNow;
 
+    // Relacionamento
     public ICollection<Movimentacao>? Movimentacoes { get; set; }
 }

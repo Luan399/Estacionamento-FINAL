@@ -121,7 +121,7 @@ export const MovimentacaosList = () => {
                   <th scope="col">Data/Hora</th>
                   <th scope="col">Tipo</th>
                   <th scope="col">Vaga ID</th>
-                  <th scope="col">Veículo ID</th>
+                  <th scope="col">Veículo</th>
                   <th scope="col">Ações</th>
                 </tr>
               </thead>
@@ -144,7 +144,10 @@ export const MovimentacaosList = () => {
                           </span>
                         </td>
                         <td>{mov.vagaId}</td>
-                        <td>{mov.veiculoId}</td>
+                        <td>
+                          <strong>{mov.veiculoPlaca ?? mov.veiculoId}</strong>
+                          {mov.veiculoModelo && <><br /><small>{mov.veiculoModelo}</small></>}
+                        </td>
                         <td className="actions-cell">
                           {isAtivo && (
                             <button

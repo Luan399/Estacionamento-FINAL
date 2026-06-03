@@ -4,36 +4,38 @@ using static BCrypt.Net.BCrypt;
 
 namespace Estacionamento.Seeds;
 
+
 public static class DataSeeder
 {
-
+    
     public static async Task SeedDataAsync(AppDbContext context)
     {
         try
         {
-
+            
             if (context.Usuarios.Any() || context.Vagas.Any() || context.Veiculos.Any())
             {
                 Console.WriteLine("Dados já existem no banco de dados. Pulando seed...");
-                return;
+                return; 
             }
 
             Console.WriteLine("Iniciando seed do banco de dados...");
 
+            
             var usuarios = new List<Usuario>
             {
-
+                
                 new Usuario
                 {
                     Login = "admin",
                     Senha = HashPassword("admin123"),
-
                     Nome = "Administrador",
                     Email = "admin@estacionamento.com",
                     DataCriacao = DateTime.UtcNow,
                     DataAtualizacao = DateTime.UtcNow
                 },
-
+                
+                
                 new Usuario
                 {
                     Login = "gerente",
@@ -43,7 +45,8 @@ public static class DataSeeder
                     DataCriacao = DateTime.UtcNow,
                     DataAtualizacao = DateTime.UtcNow
                 },
-
+                
+                
                 new Usuario
                 {
                     Login = "operador",
@@ -55,24 +58,27 @@ public static class DataSeeder
                 }
             };
 
+            
             context.Usuarios.AddRange(usuarios);
-
+            
+            
             await context.SaveChangesAsync();
             Console.WriteLine($"✓ {usuarios.Count} usuários criados");
 
+            
+            
             var vagas = new List<Vaga>();
             string[] andares = { "A", "B", "C" };
             int andar = 1;
-
+            
             foreach (var andarPrefix in andares)
             {
-
+                
                 for (int i = 1; i <= 10; i++)
                 {
                     vagas.Add(new Vaga
                     {
                         Numero = $"{andarPrefix}{i:D3}",
-
                         Andar = andar,
                         Status = "Disponível",
                         Observacao = $"Vaga {i} do andar {andar}",
@@ -81,29 +87,31 @@ public static class DataSeeder
                     });
                 }
                 andar++;
-            }
 
+            }
             context.Vagas.AddRange(vagas);
             await context.SaveChangesAsync();
             Console.WriteLine($"✓ {vagas.Count} vagas criadas");
 
+            
             var veiculos = new List<Veiculo>
             {
-
+                
                 new Veiculo
                 {
-                    Placa = "ABC1234",
-                    Marca = "Toyota",
-                    Modelo = "Corolla",
-                    Cor = "Prata",
-                    Ano = 2023,
-                    Proprietario = "João Silva",
-                    Email = "joao@example.com",
-                    Telefone = "11999999999",
+                    Placa = "ABC1234",                                  // Placa única (validada como única no banco)
+                    Marca = "Toyota",                                   // Fabricante
+                    Modelo = "Corolla",                                 // Modelo do carro
+                    Cor = "Prata",                                      // Cor para identificação
+                    Ano = 2023,                                         // Ano de fabricação
+                    Proprietario = "João Silva",                        // Nome do dono
+                    Email = "joao@example.com",                         // Contato
+                    Telefone = "11999999999",                           // Contato
                     DataCriacao = DateTime.UtcNow,
                     DataAtualizacao = DateTime.UtcNow
                 },
-
+                
+                // VEÍCULO 2: Honda Civic (Preto)
                 new Veiculo
                 {
                     Placa = "XYZ9876",
@@ -117,7 +125,8 @@ public static class DataSeeder
                     DataCriacao = DateTime.UtcNow,
                     DataAtualizacao = DateTime.UtcNow
                 },
-
+                
+                // VEÍCULO 3: Volkswagen Gol (Branco)
                 new Veiculo
                 {
                     Placa = "DEF5678",
@@ -131,7 +140,8 @@ public static class DataSeeder
                     DataCriacao = DateTime.UtcNow,
                     DataAtualizacao = DateTime.UtcNow
                 },
-
+                
+                // VEÍCULO 4: Fiat Uno (Vermelho)
                 new Veiculo
                 {
                     Placa = "GHI1111",
@@ -147,17 +157,21 @@ public static class DataSeeder
                 }
             };
 
+            // Adicionar todos os veículos ao contexto
             context.Veiculos.AddRange(veiculos);
-            await context.SaveChangesAsync();
+            await context.SaveChangesAsync();                           // Salvar no banco
             Console.WriteLine($"✓ {veiculos.Count} veículos criados");
 
+            // ════════════════════════════════════════════════════════════════════════════════
+            // PASSO 5: MENSAGEM DE SUCESSO
+            // ════════════════════════════════════════════════════════════════════════════════
             Console.WriteLine("\n✓ Seed completado com sucesso!");
         }
-        catch (Exception ex)
+        catch (Exception ex)  // Se algo der errado (erro de banco, validação, etc)
         {
-
+            // Registrar o erro
             Console.WriteLine($"✗ Erro durante o seed: {ex.Message}");
-            throw;
+            throw;              // Relançar a exceção para que o programa saiba que falhou
         }
     }
 }

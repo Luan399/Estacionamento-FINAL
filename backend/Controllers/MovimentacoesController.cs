@@ -21,6 +21,7 @@ public class MovimentacoesController : ControllerBase
         _logger = logger;
     }
 
+    
     [HttpGet]
     [ProducesResponseType(StatusCodes.Status200OK)]
     public async Task<ActionResult<IEnumerable<MovimentacaoDTO>>> GetMovimentacoes()
@@ -31,7 +32,7 @@ public class MovimentacoesController : ControllerBase
                 .Include(m => m.Vaga)
                 .Include(m => m.Veiculo)
                 .ToListAsync();
-
+            
             var movimentacoesDTO = movimentacoes.Select(m => MapToDTO(m)).ToList();
             return Ok(movimentacoesDTO);
         }
@@ -42,6 +43,7 @@ public class MovimentacoesController : ControllerBase
         }
     }
 
+    
     [HttpGet("{id}")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -66,6 +68,7 @@ public class MovimentacoesController : ControllerBase
         }
     }
 
+    
     [HttpGet("ativas")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     public async Task<ActionResult<IEnumerable<MovimentacaoDTO>>> GetMovimentacoesAtivas()
@@ -77,7 +80,7 @@ public class MovimentacoesController : ControllerBase
                 .Include(m => m.Veiculo)
                 .Where(m => m.DataSaida == null && m.Status == "Ativo")
                 .ToListAsync();
-
+            
             var movimentacoesDTO = movimentacoes.Select(m => MapToDTO(m)).ToList();
             return Ok(movimentacoesDTO);
         }
@@ -88,6 +91,7 @@ public class MovimentacoesController : ControllerBase
         }
     }
 
+    
     [HttpGet("veiculo/{veiculoId}")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     public async Task<ActionResult<IEnumerable<MovimentacaoDTO>>> GetMovimentacoesByVeiculo(int veiculoId)
@@ -99,7 +103,7 @@ public class MovimentacoesController : ControllerBase
                 .Include(m => m.Veiculo)
                 .Where(m => m.VeiculoId == veiculoId)
                 .ToListAsync();
-
+            
             var movimentacoesDTO = movimentacoes.Select(m => MapToDTO(m)).ToList();
             return Ok(movimentacoesDTO);
         }
@@ -110,6 +114,7 @@ public class MovimentacoesController : ControllerBase
         }
     }
 
+    
     [HttpPost]
     [ProducesResponseType(StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -117,15 +122,17 @@ public class MovimentacoesController : ControllerBase
     {
         try
         {
-
+            
             var vaga = await _context.Vagas.FindAsync(dto.VagaId);
             if (vaga == null)
                 return BadRequest(new { message = "Vaga não encontrada" });
 
+            
             var veiculo = await _context.Veiculos.FindAsync(dto.VeiculoId);
             if (veiculo == null)
                 return BadRequest(new { message = "Veículo não encontrado" });
 
+            
             if (vaga.Status != "Disponível")
                 return BadRequest(new { message = "Vaga não está disponível" });
 
@@ -141,6 +148,7 @@ public class MovimentacoesController : ControllerBase
                 DataAtualizacao = DateTime.UtcNow
             };
 
+            
             vaga.Status = "Ocupada";
             vaga.DataAtualizacao = DateTime.UtcNow;
 
@@ -157,6 +165,7 @@ public class MovimentacoesController : ControllerBase
         }
     }
 
+    
     [HttpPut("{id}")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -174,17 +183,19 @@ public class MovimentacoesController : ControllerBase
 
             if (dto.Valor.HasValue)
                 movimentacao.Valor = dto.Valor.Value;
-
+            
             if (!string.IsNullOrEmpty(dto.Status))
                 movimentacao.Status = dto.Status;
-
+            
             if (dto.Observacoes != null)
                 movimentacao.Observacoes = dto.Observacoes;
 
+            
             if (dto.Status == "Finalizado" && movimentacao.DataSaida == null)
             {
                 movimentacao.DataSaida = DateTime.UtcNow;
-
+                
+                
                 if (movimentacao.Vaga != null)
                 {
                     movimentacao.Vaga.Status = "Disponível";
@@ -211,6 +222,7 @@ public class MovimentacoesController : ControllerBase
         }
     }
 
+
     [HttpDelete("{id}")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -225,6 +237,7 @@ public class MovimentacoesController : ControllerBase
             if (movimentacao == null)
                 return NotFound(new { message = "Movimentação não encontrada" });
 
+            
             if (movimentacao.DataSaida == null && movimentacao.Vaga != null)
             {
                 movimentacao.Vaga.Status = "Disponível";
@@ -251,6 +264,8 @@ public class MovimentacoesController : ControllerBase
             Id = movimentacao.Id,
             VagaId = movimentacao.VagaId,
             VeiculoId = movimentacao.VeiculoId,
+            VeiculoPlaca = movimentacao.Veiculo?.Placa,
+            VeiculoModelo = movimentacao.Veiculo?.Modelo,
             DataEntrada = movimentacao.DataEntrada,
             DataSaida = movimentacao.DataSaida,
             Valor = movimentacao.Valor,

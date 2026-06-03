@@ -1,3 +1,4 @@
+
 using System.Security.Cryptography.Xml;
 using System.Text;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -10,25 +11,31 @@ using Estacionamento.Data;
 using Estacionamento.Services;
 using Estacionamento.Seeds;
 
+
 var builder = WebApplication.CreateBuilder(args);
+
 
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 
+
 builder.Services.AddDbContext<AppDbContext>(options =>{
-    options.UseMySql(connectionString, new MariaDbServerVersion(new Version(10, 5, 0)));
+    options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString));
 });
 
+
 builder.Services.AddCors(options =>{
-
+    
     options.AddPolicy("politica", policy =>{
-
+        
         policy.WithOrigins(
             "https://localhost:3000",
             "http://localhost:3000",
             "http://localhost:5173",
             "https://localhost:5173",
             "http://localhost:5174",
-            "https://localhost:5174"
+            "https://localhost:5174",
+            "http://localhost:5175",
+            "https://localhost:5175"
         )
             .AllowAnyHeader()
             .AllowAnyMethod()
@@ -36,11 +43,13 @@ builder.Services.AddCors(options =>{
     });
 });
 
+
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options => {
-
+        
         var key = Encoding.UTF8.GetBytes(builder.Configuration["Jwt:key"] ?? "sua-chave-secreta-aqui");
 
+        
         options.TokenValidationParameters = new TokenValidationParameters{
             ValidateIssuer = false,
             ValidateAudience = false,
@@ -50,12 +59,15 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
         };
     });
 
+
 builder.Services.AddControllers();
+
 
 builder.Services.AddEndpointsApiExplorer();
 
-builder.Services.AddSwaggerGen(s => {
 
+builder.Services.AddSwaggerGen(s => {
+    
     s.SwaggerDoc("v1", new OpenApiInfo
     {
         Title = "API Estacionamento",
@@ -68,13 +80,15 @@ builder.Services.AddSwaggerGen(s => {
         }
     });
 
+    
     s.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme{
         Type = SecuritySchemeType.Http,
         Scheme = "bearer",
         BearerFormat = "Jwt",
         Description = "Insira o token JWT aqui"
     });
-
+        
+    
     s.AddSecurityRequirement(new OpenApiSecurityRequirement{{
         new OpenApiSecurityScheme{
             Reference = new OpenApiReference{
@@ -85,6 +99,7 @@ builder.Services.AddSwaggerGen(s => {
         Array.Empty<string>()
     }});
 
+    
     var xmlFile = Path.Combine(AppContext.BaseDirectory, "Estacionamento.xml");
     if (File.Exists(xmlFile))
     {
@@ -92,13 +107,16 @@ builder.Services.AddSwaggerGen(s => {
     }
 });
 
+
 builder.Services.AddSingleton<TokenService>();
+
 
 var app = builder.Build();
 
+
 if (app.Environment.IsDevelopment()){
     app.UseSwagger();
-    app.UseSwaggerUI(c =>
+    app.UseSwaggerUI(c => 
     {
         c.SwaggerEndpoint("/swagger/v1/swagger.json", "API Estacionamento v1");
         c.RoutePrefix = "swagger";
@@ -106,7 +124,9 @@ if (app.Environment.IsDevelopment()){
     });
 }
 
+
 app.UseHttpsRedirection();
+
 
 app.UseCors("politica");
 
@@ -114,14 +134,18 @@ app.UseAuthentication();
 
 app.UseAuthorization();
 
+
 app.MapControllers();
+
 
 using (var scope = app.Services.CreateScope())
 {
-
+    
     var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-
+    
+    
     await DataSeeder.SeedDataAsync(dbContext);
 }
+
 
 app.Run();

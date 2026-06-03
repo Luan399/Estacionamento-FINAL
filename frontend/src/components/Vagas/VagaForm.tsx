@@ -18,13 +18,14 @@ export const VagaForm = ({ vagaId, onSuccess, onCancel }: VagaFormProps) => {
   const [formData, setFormData] = useState<VagaCreateDTO>({
     numero: '',
     andar: 1,
-    status: 'disponivel',
+    status: 'Disponível',
     observacao: '',
   });
   const [errors, setErrors] = useState<FormErrors>({});
   const [loading, setLoading] = useState(false);
   const [loadingForm, setLoadingForm] = useState(false);
 
+  
   useEffect(() => {
     if (vagaId) {
       loadVaga();
@@ -48,6 +49,7 @@ export const VagaForm = ({ vagaId, onSuccess, onCancel }: VagaFormProps) => {
     }
   };
 
+  
   const validateForm = (): boolean => {
     const newErrors: FormErrors = {};
 
@@ -61,7 +63,7 @@ export const VagaForm = ({ vagaId, onSuccess, onCancel }: VagaFormProps) => {
       newErrors.andar = 'Andar deve estar entre 1 e 10';
     }
 
-    if (!['disponivel', 'ocupada', 'manutencao'].includes(formData.status)) {
+    if (!['Disponível', 'Ocupada', 'Manutenção'].includes(formData.status)) {
       newErrors.status = 'Status inválido';
     }
 
@@ -172,9 +174,9 @@ export const VagaForm = ({ vagaId, onSuccess, onCancel }: VagaFormProps) => {
               aria-describedby={errors.status ? 'status-error' : undefined}
               className={errors.status ? 'input-error' : ''}
             >
-              <option value="disponivel">✓ Disponível</option>
-              <option value="ocupada">✗ Ocupada</option>
-              <option value="manutencao">⚠ Manutenção</option>
+              <option value="Disponível">✓ Disponível</option>
+              <option value="Ocupada">✗ Ocupada</option>
+              <option value="Manutenção">⚠ Manutenção</option>
             </select>
             {errors.status && (
               <span id="status-error" className="error-message" role="alert">
